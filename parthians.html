@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parthians and Sassanids</title>
+<meta name="claude:search" content="A simple study infographic on who ruled Persia from about 550 BC to 651 AD: the first Persian Empire, Alexander, the Greek Seleucids, the Parthians, the Sassanids and the Arabs. It has one timeline, a step by step of how the Parthian Empire started, two maps of the Middle East and a short Parthian vs Sassanid comparison. Looks like a clean museum wall chart with one color per empire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study page: calm, big, few things per screen
+   IDEA a museum wall chart: one color per empire, read top to bottom
+   PICTURE one true-scale timeline of who ruled Persia, then three same-frame maps
+   COLOUR white ground, near-black ink, empire colors only for empires
+   TYPE Archivo headings, Inter text
+   LAYOUT laptop: title, answer, timeline full width, then map left + bullets right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#17161c,#ecebf0);--mut:light-dark(#5c5a66,#a5a3b0);--line:light-dark(#e3e1e8,#2c2d33);--pan:light-dark(#f6f5f8,#1b1c21);--land:light-dark(#efe8da,#3b362e);--sea:light-dark(#cfe2ec,#0f1d26);--river:light-dark(#8fbad1,#2f5468)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:700}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.alt{background:var(--pan)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;background:var(--bg)}
+.nav a:hover,.nav a:focus-visible{border-color:var(--ink)}
+.answer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;margin:24px 0 8px}
+.chip{border-radius:14px;padding:16px 18px;color:#fff}
+.chip b{display:block;font:800 clamp(22px,3vw,30px)/1.1 Archivo,sans-serif}
+.arrow{align-self:center;font:800 15px Archivo,sans-serif;text-align:center;color:var(--mut)}
+.arrow b{display:block;font-size:32px;color:var(--ink);line-height:1}
+/* timeline */
+.tl .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.tl .row.head{border-top:0}
+.tl .nm{font-weight:700;line-height:1.2}
+.trk{position:relative;height:28px}
+.trk .tick{position:absolute;top:-4px;bottom:-4px;border-left:1px dashed var(--line)}
+.trk .bar{position:absolute;top:3px;bottom:3px;border-radius:5px}
+.axis{position:relative;height:20px;font-size:13px;color:var(--mut)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.next{margin-top:6px;font-weight:700;color:var(--mut);font-size:14px;padding-top:14px}
+/* chain: one simple row */
+.chain{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chain li{display:flex;flex-direction:column;padding:8px 14px;border-radius:10px;background:var(--bg);border-top:5px solid}
+.chain li b{font:800 16px Archivo,sans-serif}
+.chain li small{color:var(--mut);font-size:13px;font-weight:600}
+.chain li.ar{border:0;background:none;padding:0;color:var(--mut);font-weight:800}
+/* iraq list */
+.iq{margin-top:34px;scroll-margin-top:60px}
+.iq h3{font-size:22px}
+.iq .cap{margin:6px 0 12px;color:var(--mut)}
+.iq .cap b{color:var(--ink)}
+.iraq{list-style:none;margin:0;padding:0}
+.iraq li{display:grid;grid-template-columns:100px 190px minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.iraq .y{font:800 15px Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--c)}
+.iraq .w{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.iraq .w i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.iraq p{margin:0;font-size:16px}
+@media(max-width:600px){.iraq li{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* maps */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.fig{position:relative;width:100%}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.keys>li{border-left:6px solid;padding:2px 0 2px 14px}
+.keys ul{margin:4px 0 0;padding-left:18px}
+.steps{margin:0;padding-left:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:#c2410c;color:#fff;font:800 15px/28px Archivo,sans-serif;text-align:center}
+.steps b{white-space:nowrap}
+/* compare */
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-top:1px solid var(--line)}
+thead th{font:800 19px Archivo,sans-serif;color:#fff;border:0}
+td:first-child{font-weight:700;width:150px}
+.same{margin-top:18px;padding:12px 18px;border-radius:12px;border:2px solid var(--ink)}
+.same ul{margin:4px 0 0;padding-left:18px}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.who div{border-top:5px solid;padding:8px 2px}
+.who b{font:700 17px Archivo,sans-serif;display:block}
+.who small{color:var(--mut);font-size:14px;display:block}
+footer{font-size:13px;color:var(--mut)}
+@media(max-width:860px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.axis span:nth-child(even){display:none}.answer{grid-template-columns:minmax(0,1fr)}.arrow b{transform:rotate(90deg)}.tl .row{grid-template-columns:minmax(0,1fr);gap:4px}.tl .row.head .nm{display:none}table{font-size:15px}th,td{padding:7px 6px}td:first-child{width:90px}}
+</style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Roman History"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#5a1022"><meta name="robots" content="noindex,nofollow"></head>
+<body><div style="position:sticky;top:0;z-index:999;background:#2c0715;border-bottom:2px solid #c9993a;padding:10px max(5vw,16px);font:700 16px/1.3 system-ui,sans-serif"><a href="index.html" style="color:#fff;text-decoration:none">&larr; Roman History app</a></div>
+
+<header class="band">
+<div class="wrap">
+<h1>Parthians first, then Sassanids</h1>
+<div class="answer">
+  <div class="chip" style="background:#c2410c"><b>1. Parthian Empire</b>247 BC–224 AD · about 470 years</div>
+  <div class="arrow"><b>→</b>224 AD</div>
+  <div class="chip" style="background:#1d4ed8"><b>2. Sassanid Empire</b>224–651 AD · about 427 years</div>
+</div>
+<nav class="nav"><a href="#timeline">Who ruled Persia</a><a href="#iraqbox">What's happening in Iraq</a><a href="#start">How Parthia started</a><a href="#map100">Map 100 AD</a><a href="#map500">Map 500 AD</a><a href="#compare">Parthian vs Sassanid</a><a href="#who">Who's who</a></nav>
+</div>
+</header>
+
+<section class="band alt" id="timeline"><div class="wrap">
+<h2>Who ruled Persia, in order</h2>
+<div class="tl" id="tl"></div>
+<div class="iq" id="iraqbox"><h3>What's happening in Iraq</h3>
+<p class="cap">Iraq's big city moves, all near today's Baghdad: <b>Babylon → Seleucia → Ctesiphon</b>.</p>
+<ol class="iraq" id="iraq"></ol></div>
+
+</div></section>
+
+<section class="band" id="start"><div class="wrap">
+<h2>How the Parthian Empire started</h2>
+<div class="mapgrid"><div><div class="fig" data-map="m0"><svg></svg></div></div>
+<ol class="steps">
+<li><span><b>About 250 BC:</b> the Seleucids (Greek kings) rule Persia, but they are busy fighting Egypt in the west</span></li>
+<li><span><b>About 245 BC:</b> their governor of Parthia (a province in northeast Iran) breaks away</span></li>
+<li><span><b>About 238 BC:</b> Arsaces I leads the Parni, a horse-riding tribe from the steppe, into Parthia. He kills the governor and takes over. The Parni start calling themselves Parthians</span></li>
+<li><span><b>209 BC:</b> the Seleucid king Antiochus III makes Parthia bow to him, but lets it keep its own king</span></li>
+<li><span><b>190 BC:</b> Rome beats Antiochus III at Magnesia. The Seleucids get weak</span></li>
+<li><span><b>141 BC:</b> Mithridates I (Parthia) takes Iraq from the Seleucids. Parthia is now a big empire</span></li>
+</ol></div>
+</div></section>
+
+<section class="band alt" id="map100"><div class="wrap">
+<h2>Around 100 AD: Parthian time</h2>
+<div class="mapgrid"><div class="fig" data-map="m1"><svg></svg></div><ul class="keys" data-keys="m1"></ul></div>
+</div></section>
+
+<section class="band" id="map500"><div class="wrap">
+<h2>Around 500 AD: Sassanid time</h2>
+<div class="mapgrid"><div class="fig" data-map="m2"><svg></svg></div><ul class="keys" data-keys="m2"></ul></div>
+</div></section>
+
+<section class="band alt" id="compare"><div class="wrap">
+<h2>Parthian vs Sassanid</h2>
+<div class="scroll"><table>
+<thead><tr><th style="background:transparent"></th><th style="background:#c2410c">Parthian</th><th style="background:#1d4ed8">Sassanid</th></tr></thead>
+<tbody id="cmp"></tbody></table></div>
+<div class="same"><b>Same in both</b><ul><li>Same land: Iraq + Iran</li><li>Same capital: Ctesiphon, near Baghdad</li><li>Both fought Rome for hundreds of years</li></ul></div>
+</div></section>
+
+<section class="band" id="who"><div class="wrap">
+<h2>Who's who</h2>
+<div class="who" id="people"></div>
+</div></section>
+
+<footer class="band alt"><div class="wrap">Early dates are about. Map borders are simplified.</div></footer>
+
+<script>
+{
+const C={ach:'#b8860b',alx:'#db2777',sel:'#7c8a1e',par:'#c2410c',sas:'#1d4ed8',arb:'#7e22ce',rom:'#b91c1c',byz:'#be185d',arm:'#15803d'};
+
+/* timeline */
+const A=-560,B=700,pos=y=>(y-A)/(B-A)*100;
+const yr=y=>y<0?(-y)+' BC':y+' AD';
+const rows=[
+ ['Achaemenid',[[-550,-330,C.ach]]],
+ ['Alexander',[[-334,-312,C.alx]]],
+ ['Seleucid',[[-312,-141,C.sel]]],
+ ['Parthian',[[-247,224,C.par]]],
+ ['Sassanid',[[224,651,C.sas]]],
+ ['Arabs',[[651,700,C.arb]]],
+ [0],
+ ['Rome',[[-63,395,C.rom],[395,700,C.byz]]]
+];
+const ticks=[-500,-400,-300,-200,-100,1,100,200,300,400,500,600,700];
+const tk=ticks.map(t=>`<i class="tick" style="left:${pos(t)}%"></i>`).join('');
+let h=`<div class="row head"><div class="nm"></div><div class="axis">${ticks.map(t=>`<span style="left:${pos(t)}%">${t===1?'1 AD':yr(t)}</span>`).join('')}</div></div>`;
+h+=rows.map(r=>r[0]===0?`<div class="next">Next door to the west</div>`:`<div class="row"><div class="nm">${r[0]}</div><div class="trk">${tk}${r[1].map(b=>`<i class="bar" style="left:${pos(b[0])}%;width:${pos(b[1])-pos(b[0])}%;background:${b[2]}"></i>`).join('')}</div></div>`).join('');
+document.getElementById('tl').innerHTML=h;
+
+const chain=[
+ [C.ach,'550–330 BC','Achaemenid Persians','The first Persian Empire, built by Cyrus the Great. Egypt to India.','Ended by: Alexander the Great, 330 BC'],
+ [C.alx,'334–323 BC','Alexander the Great','Greek king from Macedonia. Beat the last Achaemenid king and took all of Persia.','Ended by: Alexander died young (323 BC). His generals split his empire'],
+ [C.sel,'312–141 BC','Seleucids (Greek kings)','Seleucus I, one of Alexander\'s generals, took the eastern half.','Ended by: the Parthians took Iran, then Iraq (141 BC)'],
+ [C.par,'247 BC–224 AD','Parthians','A steppe tribe that broke off a piece of Seleucid land and grew. See below.','Ended by: the Sassanids, 224 AD'],
+ [C.sas,'224–651 AD','Sassanids','Ardashir I, a local king in south Iran, killed the last Parthian king, Artabanus IV, in battle.','Ended by: Arab Muslims, 636–651 AD'],
+ [C.arb,'651 AD on','Arab Muslims','The Rashidun Caliphate took all of Persia. The last Sassanid king, Yazdegerd III, was killed in 651.','Persia becomes part of the Muslim world']
+];
+
+const IQ=[
+ [C.ach,'539 BC','Achaemenid Persians','Cyrus the Great takes Babylon. Iraq becomes Persia\'s richest province.'],
+ [C.alx,'331 BC','Alexander the Great','He beats the Persian king at Gaugamela (north Iraq), takes Babylon, and dies there in 323 BC.'],
+ [C.sel,'312 BC','Seleucids (Greek kings)','Seleucus I takes Babylon and builds a new Greek capital, Seleucia, on the Tigris.'],
+ [C.par,'141 BC','Parthians','Mithridates I takes Iraq. The Parthians build Ctesiphon right across the river from Seleucia.'],
+ [C.rom,'AD 116-198','Rome attacks','Trajan reaches the Persian Gulf (116), then Rome sacks Ctesiphon (165, 198), but never keeps Iraq.'],
+ [C.sas,'AD 224','Sassanids','Ardashir I beats the last Parthian king. Ctesiphon stays the capital.'],
+ [C.rom,'AD 363','Rome attacks','Julian marches to Ctesiphon, can\'t take it, and dies on the way back.'],
+ [C.sas,'AD 602-628','Sassanids','One last huge war with the Romans (Byzantines) wears both empires out.'],
+ [C.arb,'AD 636-651','Arab Muslims','The Arabs win at Qadisiyyah (636), take Ctesiphon (637), and end the Sassanids (651).']
+];
+document.getElementById('iraq').innerHTML=IQ.map(r=>`<li style="--c:${r[0]}"><span class="y">${r[1]}</span><span class="w"><i></i>${r[2]}</span><p>${r[3]}</p></li>`).join('');
+/* map shapes [lon,lat] */
+const P={
+ med:[[18,40.5],[19.5,40],[21,38.5],[21.7,36.8],[23,36.4],[23.2,37.8],[24,38],[23.5,39.5],[22.8,40.5],[24,40.9],[26,40.8],[26.5,40.2],[26.2,39.3],[27,38.2],[27.3,37],[28,36.7],[29.5,36.2],[30.5,36.8],[32,36.2],[34,36.3],[36,36.8],[35.9,35.5],[35.6,34.5],[35,33],[34.5,31.5],[33,31.1],[31.5,31.5],[30,31.2],[29,30.9],[25,31.7],[23,32.6],[20,32],[19.5,30.4],[17,30.4],[17,40.5]],
+ black:[[28,41.6],[27.6,42.5],[28,43.5],[28.6,44.6],[29.7,45.4],[30.8,46.5],[32,46.2],[32.6,45.5],[33.5,45],[33.6,44.4],[35,44.8],[36.5,45.3],[37.6,46.5],[39.3,47.2],[38.3,46],[37.6,45.1],[38.6,44.4],[40,43.4],[41.6,41.6],[40,41],[38,41],[36,41.7],[34,42],[32,41.8],[30,41.2],[29,41.2]],
+ casp:[[47,44.5],[47.5,45.6],[49.5,46.5],[51,47.5],[53,47.5],[53,45.3],[51.3,44.5],[51,43],[52.6,42],[53,40.5],[53.8,39.5],[53.9,37.4],[52,36.7],[50.3,37.2],[49,37.8],[48.9,38.6],[49.5,40.2],[48.6,41.5],[47.5,42.8]],
+ ocean:[[48,30.2],[49,30],[50.2,29.4],[50.8,28],[51.5,27.8],[53,26.8],[54.5,26.6],[56,27.1],[57.3,25.8],[59,25.4],[61.6,25.2],[64,25.3],[66.5,25.4],[67.5,24],[68.5,23.4],[70,22.6],[72.6,21.5],[72.8,19],[73.5,16],[74.8,11],[43.2,11],[43.3,12.6],[45,13],[48,14],[52,15.8],[55,17.3],[57,18.8],[58.6,20.5],[59.8,22.4],[58.8,23.6],[57,24],[56.4,24.8],[56.1,26.1],[55.5,25.5],[54.3,24.3],[52,24],[51.6,25.3],[51.2,26.1],[50.6,25],[50.1,26.4],[49,27.6],[48.3,28.6],[48,29.6]],
+ red:[[43.2,12.4],[42,14],[40,16],[38.6,18],[37.3,21],[36.8,22.5],[35.6,23.9],[34.6,25.6],[33.8,27],[32.6,29.9],[33,29],[33.8,27.8],[34.4,28.2],[35,29.5],[34.9,28],[36,26.6],[37.5,24.5],[38.8,22],[40,20],[41.5,17.5],[42.6,15.5],[43.4,13]],
+ euph:[[38.5,37.6],[38.4,36.5],[40,35.5],[41.5,34.4],[43,33.3],[44.4,32],[45.8,31],[47,30.8],[48,30.2]],
+ tig:[[40,38],[41.5,37.2],[43,36.3],[43.6,35],[44.4,33.3],[45.5,32.5],[46.5,31.5],[47,30.9]],
+ sel200:[[26.5,38.5],[29,40],[33,40.5],[36,40.3],[39.5,39.8],[44,39.2],[47,39.3],[49,38.4],[50.3,37],[53,36.3],[55,35],[57.5,34.5],[60.5,35],[61,31],[62.5,28],[61.6,25.2],[57,25.8],[56,27],[50,29.5],[48,30],[46,29.8],[43.5,31.5],[38.5,32.3],[37,30.5],[34.8,29.6],[34,31],[33,33],[30,35.5],[27,36.5]],
+ par200:[[53,36.3],[53.9,37.5],[54.5,39],[57,39.5],[60,38.5],[61.5,37],[60.5,35],[57.5,34.5],[55,35]],
+ rom100:[[17,47],[29.5,45.6],[41.6,41.4],[41.2,40.6],[39.6,39.9],[38.9,38.2],[38.3,36.6],[38.6,35.2],[37.6,33.6],[37.6,32.2],[38.2,30.6],[37.9,27.2],[36.6,26.6],[35.3,24.3],[33.2,23.4],[30,24.2],[27,26.5],[25,29.2],[20.5,29.8],[17,30.2]],
+ arm100:[[39.6,39.9],[41.5,41.2],[44,41.3],[46.5,40.8],[47,39.5],[45.5,38.6],[43.5,37.8],[41.5,38],[39.8,38.6]],
+ par100:[[39.8,38.6],[41.5,38],[43.5,37.8],[45.5,38.6],[47,39.5],[48.5,41],[53,41.2],[55,39.8],[58.5,39.6],[62,39.2],[63.5,37.5],[63,34.5],[62.5,31],[62.5,27.5],[61.8,25.2],[57,25.8],[56.3,27],[50,29.5],[48,30],[46,29.8],[43.5,31.5],[41.5,33.5],[40.5,34.5],[38.6,35.2],[38.3,36.6],[38.9,38.2]],
+ byz500:[[19.5,47],[22,44.6],[29.7,45.4],[41.6,41.5],[41,39.8],[41.5,39],[42,37.8],[41,37.1],[40.5,36.8],[40.2,35],[39.5,34.2],[37.6,32.5],[37.2,30.5],[35.4,29.4],[34.5,29],[33,27],[35.5,23.8],[33,23.3],[30,24],[27,26.5],[25,29.2],[20.5,29.8],[19.5,30.2]],
+ sas500:[[40.2,35],[40.5,36.8],[41,37.1],[42,37.8],[41.5,39],[41,39.8],[41.8,41.5],[44,42.3],[46.5,42],[48.2,42.3],[49,41],[50,40],[53.9,37.6],[56,38],[59,37.8],[61.5,36.5],[61.8,33],[62,29.5],[62.3,25.2],[57,25.8],[56,27],[50,29.5],[48,30],[46.5,29.5],[44.5,30.8],[43,31.8],[41.5,33.5]],
+ sasAr:[[47.8,29.2],[50,26.8],[50.5,24.5],[53,23.8],[55.5,22.5],[58,21.5],[59.9,22.4],[58.7,23.7],[56.5,26.4]]
+};
+const CITY={Ctesiphon:[44.58,33.09],Antioch:[36.16,36.2],Constantinople:[28.98,41.01]};
+const MAPS={
+ m0:{fill:[['sel200',C.sel],['par200',C.par]],bold:['par200'],cities:[],
+  labels:[{n:'Seleucid Empire',d:'Greek kings',c:C.sel,s:'L',at:[45,34]},{n:'Parthia',d:'new, about 238 BC',c:C.par,s:'R',at:[57.5,37.3]}]},
+ m1:{fill:[['rom100',C.rom],['par100',C.par],['arm100',C.arm]],bold:[],cities:['Ctesiphon'],
+  labels:[{n:'Roman Empire',d:'27 BC–395 AD',c:C.rom,s:'L',at:[31,39]},{n:'Armenia',d:'in the middle',c:C.arm,s:'L',at:[43,39.8]},{n:'Parthian Empire',d:'247 BC–224 AD',c:C.par,s:'R',at:[55,35.5]}]},
+ m2:{fill:[['byz500',C.byz],['sas500',C.sas],['sasAr',C.sas]],bold:[],cities:['Ctesiphon','Constantinople'],
+  labels:[{n:'Byzantine Empire',d:'395–1453 AD',c:C.byz,s:'L',at:[32,39]},{n:'Sassanid Empire',d:'224–651 AD',c:C.sas,s:'R',at:[55,33]}]}
+};
+const KEYS={
+ m1:[[C.rom,'Roman Empire',['Greece, Turkey, Syria, Egypt','Border with Parthia: the Euphrates River']],
+     [C.par,'Parthian Empire',['Iraq + Iran, capital Ctesiphon','Loose: many local kings under one "King of Kings"']],
+     [C.arm,'Armenia',['Small kingdom stuck in the middle','Rome and Parthia fought over it']]],
+ m2:[[C.byz,'Byzantine Empire',['The eastern half of Rome, now Christian','Capital: Constantinople']],
+     [C.sas,'Sassanid Empire',['Same land as Parthia, new family in charge','Zoroastrian = official religion']]]
+};
+
+const CL=0.866,LON0=18,LAT0=47,MW=61*CL,MH=36;
+function drawMap(fig,id){
+ const s=fig.querySelector('svg'),cfg=MAPS[id];
+ const W=fig.clientWidth;if(!W)return;
+ const nar=W<560,LW=nar?0:Math.min(122,W*.2),top=nar?50:6,bot=nar?50:6;
+ const aw=W-2*LW,k=aw/MW,mh=MH*k,H=Math.round(mh+top+bot);
+ if(Math.abs(fig.clientHeight-H)>1)fig.style.height=H+'px';
+ const pr=([lo,la])=>[LW+(lo-LON0)*CL*k,top+(LAT0-la)*k];
+ const pts=a=>a.map(p=>pr(p).map(v=>v.toFixed(1)).join(',')).join(' ');
+ const u='c'+id;
+ let o=`<defs><clipPath id="${u}"><rect x="${LW}" y="${top}" width="${aw}" height="${mh}" rx="8"/></clipPath></defs><g clip-path="url(#${u})"><rect x="${LW}" y="${top}" width="${aw}" height="${mh}" fill="var(--land)"/>`;
+ cfg.fill.forEach(f=>{o+=`<polygon points="${pts(P[f[0]])}" fill="${f[1]}" fill-opacity=".82" stroke="${f[1]}" stroke-width="1"/>`});
+ ['med','black','casp','ocean','red'].forEach(q=>{o+=`<polygon points="${pts(P[q])}" fill="var(--sea)"/>`});
+ ['euph','tig'].forEach(q=>{o+=`<polyline points="${pts(P[q])}" fill="none" stroke="var(--river)" stroke-width="2"/>`});
+ cfg.bold.forEach(b=>{o+=`<polygon points="${pts(P[b])}" fill="none" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round"/><polygon points="${pts(P[b])}" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>`});
+ const fs=nar?12:13;
+ const sea=(t,lo,la)=>{const[x,y]=pr([lo,la]);return `<text x="${x}" y="${y}" font-size="${fs}" font-style="italic" fill="var(--mut)" text-anchor="middle" style="stroke:var(--sea)">${t}</text>`};
+ o+=sea('Mediterranean',27,34)+sea('Black Sea',34.5,43.3)+sea('Arabian Sea',64,19);
+ o+=`</g><rect x="${LW}" y="${top}" width="${aw}" height="${mh}" rx="8" fill="none" stroke="var(--line)"/>`;
+ cfg.cities.forEach(c=>{const[x,y]=pr(CITY[c]);const dn=true,up=false;o+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${dn||up?x:x+7}" y="${dn?y+18:up?y-9:y+4}" font-size="${fs}" font-weight="700" fill="var(--ink)" text-anchor="${dn||up?'middle':'start'}">${c}</text>`});
+ const L=cfg.labels.filter(l=>l.s==='L'),R=cfg.labels.filter(l=>l.s==='R');
+ const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`;
+ const lab=(x,y,l,anc,nf)=>`<text x="${x}" y="${y}" text-anchor="${anc}" font-size="${nf}" font-weight="800" fill="${l.c}">${l.n}</text><text x="${x}" y="${y+nf+2}" text-anchor="${anc}" font-size="${nf-1}" fill="var(--mut)">${l.d}</text>`;
+ if(nar){
+  [[L,14,top-4],[R,top+mh+18,top+mh+4]].forEach(([g,ty,ly])=>{g.forEach((l,i)=>{const x=W*(i+.5)/g.length,[ax,ay]=pr(l.at);o+=`<line x1="${x}" y1="${ly}" x2="${ax}" y2="${ay}" stroke="${l.c}" stroke-width="1.6"/>`+dot(ax,ay,l.c)+lab(x,ty,l,'middle',12)})});
+ }else{
+  [[L,LW-10,'end',LW-4],[R,W-LW+10,'start',W-LW+4]].forEach(([g,x,anc,lx])=>{
+   const ys=g.map(l=>({l,y:pr(l.at)[1]})).sort((a,b)=>a.y-b.y);
+   for(let i=1;i<ys.length;i++)ys[i].y=Math.max(ys[i].y,ys[i-1].y+40);
+   const over=ys.length?ys[ys.length-1].y-(top+mh-24):0;if(over>0)ys.forEach(v=>v.y-=over);
+   ys.forEach(v=>{v.y=Math.max(v.y,top+14);const[ax,ay]=pr(v.l.at);o+=`<line x1="${lx}" y1="${v.y-4}" x2="${ax}" y2="${ay}" stroke="${v.l.c}" stroke-width="1.6"/>`+dot(ax,ay,v.l.c)+lab(x,v.y,v.l,anc,14)});
+  });
+ }
+ s.innerHTML=o;
+}
+const figs=[...document.querySelectorAll('[data-map]')];
+const mapRO=new ResizeObserver(es=>es.forEach(e=>drawMap(e.target,e.target.dataset.map)));
+figs.forEach(f=>{f.style.height='320px';mapRO.observe(f)});
+
+document.querySelectorAll('[data-keys]').forEach(ul=>{ul.innerHTML=KEYS[ul.dataset.keys].map(k=>`<li style="border-color:${k[0]}"><h3 style="color:${k[0]}">${k[1]}</h3><ul>${k[2].map(b=>`<li>${b}</li>`).join('')}</ul></li>`).join('')});
+
+const cmp=[
+ ['Who they were','A horse-riding tribe from the steppe','Persians from south Iran'],
+ ['Government','Loose: many local kings','Tight: one strong king'],
+ ['Religion','Mixed, let people choose','Zoroastrian, the official religion'],
+ ['Culture','Liked Greek ways','Proudly Persian'],
+ ['Big win vs Rome','Killed Crassus at Carrhae, 53 BC','Captured Emperor Valerian, 260 AD']
+];
+document.getElementById('cmp').innerHTML=cmp.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const people=[
+ [C.ach,'Cyrus the Great','ruled 559–530 BC','Founded the first Persian Empire'],
+ [C.alx,'Alexander the Great','356–323 BC','Greek king who conquered Persia'],
+ [C.sel,'Antiochus III','ruled 222–187 BC','Seleucid king. Made Parthia bow, then lost to Rome'],
+ [C.sel,'Seleucus I','ruled 305–281 BC','Alexander\'s general. Founded the Seleucid Empire'],
+ [C.par,'Arsaces I','ruled about 247–217 BC','Founded Parthia'],
+ [C.par,'Mithridates I','ruled about 171–132 BC','Made Parthia big'],
+ [C.rom,'Crassus','115–53 BC','Roman general killed by the Parthians'],
+ [C.par,'Artabanus IV','ruled about 213–224 AD','The last Parthian king'],
+ [C.sas,'Ardashir I','ruled 224–242 AD','Founded the Sassanid Empire'],
+ [C.sas,'Shapur I','ruled 240–270 AD','Captured the Roman emperor Valerian'],
+ [C.rom,'Valerian','Roman emperor 253–260 AD','Captured by Shapur I, died a prisoner'],
+ [C.sas,'Yazdegerd III','ruled 632–651 AD','The last Sassanid king']
+];
+document.getElementById('people').innerHTML=people.map(p=>`<div style="border-color:${p[0]}"><b>${p[1]}</b><small>${p[2]}</small>${p[3]}</div>`).join('');
+}
+</script>
+</body>
+</html>
